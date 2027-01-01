@@ -63,14 +63,14 @@ svg { flex: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .button, .menu-button {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 17px;
+  padding: 0 13px;
   border: 1px solid transparent;
   border-radius: 0;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 660;
   transition: background-color .15s ease, border-color .15s ease;
 }
@@ -81,7 +81,7 @@ svg { flex: none; }
 .button-nav { border-color: #fff; background: #fff; color: var(--navy); }
 .button-outline:hover, .button-nav:hover { border-color: var(--blue); background: #e8eef3; }
 .menu-button:hover { border-color: #dce8f0; background: #2b5a7c; }
-.button-nav { min-height: 40px; padding-inline: 12px; font-size: 13px; }
+.button-nav { min-height: 34px; padding-inline: 10px; font-size: 11px; }
 .menu-button { display: none; padding: 0; border-color: #6d8ba1; color: #fff; background: transparent; cursor: pointer; }
 .menu-button svg { width: 20px; height: 20px; }
 
@@ -91,9 +91,9 @@ svg { flex: none; }
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 84px);
+  gap: clamp(24px, 4.5vw, 64px);
   padding-block: clamp(55px, 7vw, 108px);
 }
 .section-kicker {
@@ -121,7 +121,8 @@ h1 span { display: block; color: var(--blue); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
 
 .repo-card {
-  aspect-ratio: 1.25;
+  position: relative;
+  aspect-ratio: 16 / 10;
   min-width: 0;
   min-height: 0;
   margin: 0;
@@ -131,7 +132,24 @@ h1 span { display: block; color: var(--blue); }
   background: #fff;
   box-shadow: 0 18px 42px rgb(29 76 112 / 16%);
 }
-.repo-home-screenshot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.repo-home-screenshot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 27%; }
+.repo-card-hover {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  background: rgb(19 49 72 / 0%);
+  opacity: 0;
+  transition: opacity .18s ease, background-color .18s ease;
+}
+.repo-card-hover span { color: #fff; font-size: 12px; font-weight: 650; text-shadow: 0 1px 4px rgb(0 0 0 / 55%); }
+.repo-card:hover .repo-card-hover,
+.repo-card:focus-within .repo-card-hover { background: rgb(19 49 72 / 48%); opacity: 1; }
+.repo-card-hover:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 
 .section, .observability-section, .install-section, .project-section { padding-block: var(--section); }
 .section-heading { margin-bottom: 28px; }
@@ -223,10 +241,10 @@ h2 {
 .terminal-bottom { border-top: 1px solid #40586b; }
 .copy-button {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 30px;
   align-items: center;
   gap: 7px;
-  padding-inline: 10px;
+  padding-inline: 8px;
   border: 1px solid #5c7488;
   border-radius: 0;
   background: transparent;
@@ -280,7 +298,7 @@ h2 {
   padding-block: 16px;
   border-top: 1px solid #41627a;
   color: #c3d3df;
-  font-size: 12px;
+  font-size: 10px;
 }
 
 @media (max-width: 950px) {
@@ -294,7 +312,7 @@ h2 {
   .header-inner { min-height: 64px; gap: 12px; }
   .brand-mark { width: 32px; height: 32px; }
   .brand-name { font-size: 20px; }
-  .menu-button { display: grid; width: 40px; min-height: 40px; }
+  .menu-button { display: grid; width: 36px; min-height: 36px; }
   .primary-nav {
     position: absolute;
     inset: 100% 0 auto;
@@ -330,4 +348,5 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .menu-button { transition: none; }
+  .repo-card-hover { transition: none; }
 }

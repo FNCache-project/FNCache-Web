@@ -1,34 +1,49 @@
-# FNCache Web
+<div align="center">
+  <img src="public/assets/fncache-logo-cutout.png" width="88" alt="FNCache logo">
+  <h1>FNCache Web</h1>
+</div>
 
-Static English brand site for FNCache, built with Vite and vanilla HTML, CSS, and JavaScript. Typography uses the self-hosted Clarity City variable font (OFL-1.1), and icons use the framework-free Lucide package.
+<p align="center">
+  <img src="https://img.shields.io/badge/Vite-8.4.6-646CFF?logo=vite&logoColor=white" alt="Vite 8.4.6">
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-ready-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Pages ready">
+  <img src="https://img.shields.io/badge/site-English-3D6E91" alt="English static site">
+</p>
 
-## Local development
+---
+
+## Introduction
+
+FNCache Web is the English landing page for FNCache, an experimental eBPF node agent for Kubernetes
+
+The page presents the project, supported environment, GitHub repository, and Helm package
+
+## Quickstart
+
+Run the site locally:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create the production assets with:
+Create the production build:
 
 ```bash
 npm run build
 ```
 
-The generated site is in `dist/`.
+The build output is written to `dist/`
 
 ## Cloudflare Pages
-
-Connect this repository to Cloudflare Pages with:
 
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Node.js: `20.19+` or `22.12+`
 
-`wrangler.jsonc` declares the Pages output directory for Wrangler-based deployments. To deploy from the CLI after building, run `npx wrangler pages deploy dist`.
+The included `wrangler.jsonc` points Wrangler to the Pages build output
 
-## Product facts and links
+## Project links
 
-Product scope, release number, Helm command, and compatibility notes are based on the [FNCache main repository](https://github.com/FNCache-project/FNCache) and its [usage guide](https://github.com/FNCache-project/FNCache/blob/master/USAGE.md). The logo asset is from the official FNCache README artwork.
-
-The hero card uses a 1024 × 900 screenshot captured from the public FNCache GitHub repository on 2026-12-31. The image is stored at `public/assets/fncache-github-homepage.png`.
+- [FNCache repository](https://github.com/FNCache-project/FNCache)
+- [Usage guide](https://github.com/FNCache-project/FNCache/blob/master/USAGE.md)
+- [ONCache paper, USENIX NSDI 2025](https://www.usenix.org/conference/nsdi25/presentation/lin-shengkai)
