@@ -1,0 +1,21 @@
+{
+  "name": "fncache-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/clarity-city": "^6.0.0",
+    "lucide": "1.96.0"
+  }
+}

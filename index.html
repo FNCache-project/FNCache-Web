@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FNCache is an experimental Kubernetes node agent that uses eBPF to accelerate eligible cross-node IPv4 Pod traffic in Flannel VXLAN clusters"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FNCache | Faster Pod traffic" />
+    <meta
+      property="og:description"
+      content="An eBPF fast path for eligible cross-node Pod traffic on Flannel VXLAN"
+    />
+    <link rel="icon" type="image/png" href="/assets/fncache-logo-cutout.png" />
+    <title>FNCache | Faster Pod traffic</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner page-width">
+        <a class="brand" href="#top" aria-label="FNCache home">
+              <span class="brand-mark logo-mark" aria-hidden="true"></span>
+          <span class="brand-name">FNCache</span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#compatibility">Compatibility</a>
+          <a href="#install">Get started</a>
+          <a href="#project">Project</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="button button-nav" href="https://github.com/FNCache-project/FNCache" target="_blank" rel="noreferrer">
+            <span>GitHub</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-section" id="top" aria-labelledby="hero-title">
+        <div class="hero page-width">
+          <div class="hero-copy">
+            <p class="section-kicker">Kubernetes networking</p>
+            <h1 id="hero-title">Faster <span>Pod traffic</span></h1>
+            <p class="hero-lede">An experimental eBPF node agent for eligible cross-node IPv4 Pod traffic on Flannel VXLAN</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#install">
+                <span>Get started</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="button button-outline" href="#how-it-works">How it works</a>
+            </div>
+          </div>
+
+          <figure class="repo-card">
+            <img class="repo-home-screenshot" src="/assets/fncache-github-homepage.png" alt="Screenshot of the FNCache GitHub repository homepage" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section page-width" id="how-it-works">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="section-kicker">HOW IT WORKS</p>
+            <h2>Fast path for Flannel</h2>
+          </div>
+          <p class="section-intro">FNCache learns overlay and endpoint state for eligible flows and keeps Flannel available while the fast path is unavailable</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <h3>Learn cluster state</h3>
+            <p>Find Flannel VXLAN settings, container runtime, and Pod endpoints</p>
+          </article>
+          <article class="step-card">
+            <i data-lucide="zap" aria-hidden="true"></i>
+            <h3>Accelerate selected flows</h3>
+            <p>Use eBPF for eligible cross-node IPv4 Pod traffic</p>
+          </article>
+          <article class="step-card">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <h3>Keep Flannel available</h3>
+            <p>Flows stay on Flannel while cache state is cold or the fast path is unavailable</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="observability-section">
+        <div class="page-width observability-layout">
+          <div class="observability-copy">
+            <p class="section-kicker">OPERATIONS</p>
+            <h2>Observe node health</h2>
+            <p>Check agent health and configure Prometheus metrics or datapath counters through Helm</p>
+            <a class="text-link" href="https://github.com/FNCache-project/FNCache/blob/master/USAGE.md" target="_blank" rel="noreferrer">
+              <span>Read the operations guide</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="ops-panel">
+            <div class="ops-feature"><i data-lucide="activity" aria-hidden="true"></i><div><strong>Health probes</strong><span>Readiness and liveness</span></div></div>
+            <div class="ops-feature"><i data-lucide="file-text" aria-hidden="true"></i><div><strong>Structured logs</strong><span>Agent events on each node</span></div></div>
+            <div class="ops-feature"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i><div><strong>Prometheus metrics</strong><span>Configurable in the Helm chart</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section page-width compatibility-section" id="compatibility">
+        <div class="section-heading">
+          <p class="section-kicker">COMPATIBILITY</p>
+          <h2>Supported environments</h2>
+          <p class="section-intro">Nodes outside the supported v0.4.6 configuration stay on Flannel</p>
+        </div>
+        <div class="compat-layout">
+          <div class="compat-grid">
+            <article class="compat-card"><span class="compat-icon"><i data-lucide="boxes" aria-hidden="true"></i></span><div><h3>Kubernetes / K3s</h3><p>Cluster environment</p></div></article>
+            <article class="compat-card"><span class="compat-icon"><i data-lucide="network" aria-hidden="true"></i></span><div><h3>Flannel VXLAN</h3><p>Overlay network</p></div></article>
+            <article class="compat-card"><span class="compat-icon"><i data-lucide="container" aria-hidden="true"></i></span><div><h3>containerd</h3><p>Container runtime</p></div></article>
+            <article class="compat-card"><span class="compat-icon"><i data-lucide="globe" aria-hidden="true"></i></span><div><h3>IPv4</h3><p>Pod traffic</p></div></article>
+            <article class="compat-card"><span class="compat-icon"><i data-lucide="cpu" aria-hidden="true"></i></span><div><h3>amd64</h3><p>Node architecture</p></div></article>
+            <article class="compat-card"><span class="compat-icon"><i data-lucide="code-2" aria-hidden="true"></i></span><div><h3>BPF / BTF / TC</h3><p>Kernel capabilities and policy</p></div></article>
+          </div>
+          <aside class="compat-note">
+            <strong>Not supported today</strong>
+            <p>IPv6, host networking, non-containerd runtimes, or non-Flannel overlays</p>
+            <a class="text-link" href="https://github.com/FNCache-project/FNCache/blob/master/USAGE.md" target="_blank" rel="noreferrer">
+              <span>Review requirements</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="install-section" id="install">
+        <div class="page-width install-layout">
+          <div class="install-copy">
+            <p class="section-kicker">GET STARTED</p>
+            <h2>Install with Helm</h2>
+            <p>Install the v0.4.6 Helm chart and matching agent image</p>
+            <a class="button button-white" href="https://github.com/FNCache-project/FNCache/blob/master/USAGE.md" target="_blank" rel="noreferrer"><span>Open the usage guide</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="terminal-card">
+            <div class="terminal-top"><span>Helm command</span><button class="copy-button" type="button" aria-label="Copy install command"><i data-lucide="copy" aria-hidden="true"></i><span aria-live="polite">Copy</span></button></div>
+            <pre><code id="install-command">helm upgrade --install fncache \
+  oci://ghcr.io/fncache-project/charts/oncache \
+  --version 0.4.6 \
+  --namespace fncache-system \
+  --create-namespace \
+  --wait</code></pre>
+            <div class="terminal-bottom">FNCache starts as a DaemonSet</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section page-width" id="project">
+        <div class="project-card">
+          <div class="project-emblem"><span class="project-logo logo-mark" aria-hidden="true"></span></div>
+          <div class="project-copy">
+            <p class="section-kicker">OPEN SOURCE / RESEARCH</p>
+            <h2>Open source networking</h2>
+            <p>FNCache builds on the ONCache research presented at NSDI 2025</p>
+            <div class="project-links">
+              <a class="text-link" href="https://github.com/FNCache-project/FNCache" target="_blank" rel="noreferrer"><span>GitHub repository</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+              <a class="text-link" href="https://www.usenix.org/conference/nsdi25/presentation/lin-shengkai" target="_blank" rel="noreferrer"><span>Read the NSDI 2025 paper</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div class="project-side-note"><span>FN</span><span>NETWORK<br />FAST PATH</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-inner">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark logo-mark" aria-hidden="true"></span>
+            <span class="brand-name">FNCache</span>
+          </a>
+          <p>Experimental eBPF networking for Kubernetes</p>
+        </div>
+        <div class="footer-links">
+          <div><strong>Project</strong><a href="https://github.com/FNCache-project/FNCache" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/FNCache-project/FNCache/releases" target="_blank" rel="noreferrer">Releases</a></div>
+          <div><strong>Resources</strong><a href="https://github.com/FNCache-project/FNCache/blob/master/USAGE.md" target="_blank" rel="noreferrer">Usage guide</a><a href="https://github.com/FNCache-project/FNCache/blob/master/LICENSE" target="_blank" rel="noreferrer">Apache-2.0</a></div>
+          <div><strong>Research</strong><a href="https://www.usenix.org/conference/nsdi25/presentation/lin-shengkai" target="_blank" rel="noreferrer">ONCache / NSDI 2025</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom page-width"><span>© 2026 FNCache Project</span><span>Experimental software | Read the usage guide before deployment</span></div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
